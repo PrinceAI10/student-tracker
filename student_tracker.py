@@ -64,16 +64,58 @@ class StudentTracker:
 
 if __name__ == "__main__":
     tracker = StudentTracker()
-    tracker.add_student("Prince", 95)
-    tracker.add_student("Kwame", 82)
-    tracker.add_student("Ama", 78)
-    tracker.add_student("Yaw", 91)
-    tracker.view_all()
     
-    print(f"\nClass Average: {tracker.get_average():.2f}")
-    tracker.get_highest_lowest()
-    
-    tracker.save_to_file("students.json")
-    print("\n--- Loading from file ---")
-    tracker.load_from_file("students.json")
-    tracker.view_all()
+    while True:
+        print("\n=== STUDENT TRACKER ===")
+        print("1. Add Student")
+        print("2. View All Students")
+        print("3. Search Student")
+        print("4. Delete Student")
+        print("5. Class Average")
+        print("6. Highest & Lowest")
+        print("7. Save to File")
+        print("8. Load from File")
+        print("9. Exit")
+        
+        choice = input("Choose an option: ")
+        
+        if choice == "1":
+            name = input("Student name: ")
+            try:
+                grade = float(input("Student grade: "))
+                tracker.add_student(name, grade)
+            except ValueError:
+                print("Invalid grade. Must be a number.")
+        
+        elif choice == "2":
+            tracker.view_all()
+        
+        elif choice == "3":
+            name = input("Search name: ")
+            tracker.search_student(name)
+        
+        elif choice == "4":
+            name = input("Delete name: ")
+            tracker.delete_student(name)
+        
+        elif choice == "5":
+            avg = tracker.get_average()
+            print(f"Class Average: {avg:.2f}")
+        
+        elif choice == "6":
+            tracker.get_highest_lowest()
+        
+        elif choice == "7":
+            filename = input("Filename (e.g., students.json): ")
+            tracker.save_to_file(filename)
+        
+        elif choice == "8":
+            filename = input("Filename (e.g., students.json): ")
+            tracker.load_from_file(filename)
+        
+        elif choice == "9":
+            print("Goodbye!")
+            break
+        
+        else:
+            print("Invalid option. Choose 1-9.")
